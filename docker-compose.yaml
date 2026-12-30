@@ -1,6 +1,5 @@
-version: '3'
 services:
   simpletracksplitter:
-    image: bask209/simpletracksplitter:latest
+    build: .
     ports:
       - "8501:8501"

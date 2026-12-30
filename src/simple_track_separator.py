@@ -6,9 +6,7 @@ import os
 import io
 import zipfile
 import tempfile
-from pydub import AudioSegment
 from demucs import separate
-import torchaudio
 
 # Dummy implementation of the separate function for demonstration purposes.
 def separate_audio(audio_file_path):

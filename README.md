@@ -23,25 +23,21 @@ Have a look at Demucs documentation first:
 
 [Demucs Github](https://github.com/adefossez/demucs)
 
-## Run this with Docker! 
+## Run with Docker
 
-In order to run this the easiest way, I've uploaded this image to dockerhub.
-
-This means that as long as you have Docker installed in your computer, you should be able to simply run: 
+From the repository directory, build and start the app with the dependencies pinned in this checkout.
 
 ```sh
-docker run -p 8501:8501 -d bask209/simpletracksplitter:latest
+docker compose up --build -d
 ```
 
-Then open a web browser and navigate here: 
-
-http://localhost:8501/
-
-This should be working for you now. 
+Open http://localhost:8501/.
 
 ## Update 08/25/2024:
 
-### Installation for users using Docker.
+### Original Docker Hub installation guide
+
+Use the build instructions above for the current version. The guide below refers to the original published image.
 
 I've realized I want this to get to musicians, tinkerers, people that love to explore music.
 
@@ -116,53 +112,21 @@ So that way you get your terminal back and this runs detached.
 If everything goes well you should now be able to access the app running in your own computer going to http://localhost:8501/
 
 
-## Installation directly with Python: 
+## Install directly with Python
 
-Welp. Here's where it gets nasty. This is one of the first iterations of this, so hopefully I'll make this a better process for users.
+Use Python 3.12 on Linux (x86-64 or ARM64), Windows (x86-64), or macOS (Apple Silicon). The patched PyTorch versions do not provide Intel Mac wheels. Install FFmpeg and make sure `ffmpeg` and `ffprobe` are on your `PATH`.
 
-At the moment, you need to have python installed, 3.8+ will work, I've done extensive testing with 3.10.7, so:
+Create a virtual environment and activate it with `source .venv/bin/activate` on Linux or macOS, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell.
 
-1. We'll do a package installation first. Do you want to set up your virtual environment? 
+```sh
+python -m venv .venv
+```
 
-    ```bash
-    python -m venv .venv
-    ```
+After activating the environment, install the pinned dependencies and start the web app.
 
-2. Don't forget to activate the virtual environment. 
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run src/simple_track_separator.py
+```
 
-    ```bash
-    .\.venv\Scripts\activate 
-    ```
-
-3. Now, within that environment, we'll do the regular pytorch installation:
-
-    ```bash
-    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-    ```
-
-    This is the one that works for my GPU. Please check out your GPUs CUDA version... I mean, have a look here: [Pytorch official installation documentation](https://pytorch.org/get-started/locally/), because they know what they're doing.
-
-    You can also use a CPU to run this model, but... You'll have to be patient.
-
-    Now for the rest of the packages: 
-
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-    You can install the requirements by yourself, it's not much, have a look at the dependencies. Nowadays Numpy is on a newer version, that's why I specified numpy 1.26.4. This will probably happen for other dependencies in the future, so I'll leave a list of the ones installed right now in another txt file. If you also know what you're doing, you know that you can do: 
-
-    ```bash
-    pip install -r freeze.txt
-    ```
-
-    Instead of the other one. Options! I like having options.
-
-4. You should have installed ffmpeg. Since this **will work different for different OS**, be patient, read on how to install ffmpeg on your own. Also, some OS support pyaudio as a backend to convert audio files, so, maybe you're lucky and you won't need ffmpeg. 
-
-    At the time I'm writing this, I am running on Windows 11, I have ffmpeg on my path directory, but, sure enough, I had to copy the ffmpeg.exe, ffplay.exe and ffprobe.exe to my root directoy so this could work. Windows works in mysterious ways.
-
-4. Docker container is coming soon, so you can run this anywhere. Anywhere with enough resources at least.
-
-
-
+For the desktop app, run `python app_tkinter.py` with Tkinter installed. For CUDA driver requirements, see the [PyTorch installation guide](https://pytorch.org/get-started/locally/).
