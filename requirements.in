@@ -1,0 +1,5 @@
+demucs>=4.1.0,<5
+pydub>=0.25.1,<1
+streamlit>=1.69.0,<2
+torch>=2.16.0,<3
+yt-dlp[default,deno]>=2026.12.12

@@ -1,13 +1,16 @@
-FROM python:3.10.7-slim
+FROM python:3.12-slim-trixie
 
 WORKDIR /src/app
 
-COPY ./src/freeze.txt freeze.txt
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home app
 
-COPY ./src/simple_track_separator.py simple_track_separator.py
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
 
-RUN pip install -r freeze.txt
-RUN apt-get update -y
-RUN apt-get install ffmpeg -y
+COPY src/simple_track_separator.py .
 
-CMD ["streamlit", "run","simple_track_separator.py"]
+USER app
+CMD ["streamlit", "run", "simple_track_separator.py", "--server.address=0.0.0.0"]

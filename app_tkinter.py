@@ -6,9 +6,7 @@ import os
 import io
 import zipfile
 import tempfile
-from pydub import AudioSegment
 from demucs import separate
-import torchaudio
 
 class AudioSeparatorApp(tk.Tk):
     def __init__(self):
